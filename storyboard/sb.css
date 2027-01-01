@@ -2133,3 +2133,10 @@ body.sb-wait{cursor:progress}
 .xd .xab-k{font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:4px}
 .xd .xab ul{margin:6px 0 0;padding-left:20px}.xd .xab li{font-size:15px;line-height:1.4;color:var(--ink);margin:2px 0}
 .xd #xdv .xvid{margin:8px 0 10px}
+
+/* 44px tap targets without changing the approved visual sizes */
+.ibtn,.mini,.ck,.addc,.star,.ib-i,.rest button,.bacts .btn,.chip,.seg button,.addset,.tg{position:relative}
+.ibtn::after,.mini::after,.ck::after,.addc::after,.star::after,.ib-i::after,.rest button::after,.bacts .btn::after,.addset::after,.tg::after{
+  content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.ibtn.npill::after{inset:-4px 0;left:0;top:-4px;width:auto;height:auto;transform:none}
+.wk-nav .ibtn.flat{min-width:44px;min-height:44px}
