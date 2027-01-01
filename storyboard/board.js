@@ -277,7 +277,7 @@ function boardHtml(){return `<div class="bdhead"><span class="seg xs bdseg3" rol
 X.V.build=()=>{if(!B.days.length){const had=window.APE_PLAN&&Array.isArray(APE_PLAN.days)&&APE_PLAN.days.length;initBoard();if(!had)cxRestorePlaced()}
   return `<div class="bw">${X.header('Plan',`<button class="ibtn tabsbtn" data-b="tabs" aria-label="Other tabs">${X.I('tabs',1.8)}</button><button class="ibtn" data-b="new" aria-label="New routine">${X.I('plus',2.2)}</button>`+X.bookBtn+X.gearBtn)}
   <div class="bname"><div class="bn">${nbName(B.name||'New routine')}</div>
-   <div class="bacts"><button class="btn ink" data-b="push" aria-label="Push to Library">${X.I('up',2.2)}<span class="bl-l">Push to Library</span><span class="bl-s">Push</span></button><button class="btn accent" data-b="start" aria-label="Start training">${X.I('play')}<span class="bl-l">Start training</span><span class="bl-s">Start</span></button></div>
+   <div class="bacts"><button class="btn ink" data-b="push" aria-label="Save to Library">${X.I('up',2.2)}<span class="bl-l">Save to Library</span><span class="bl-s">Save</span></button><button class="btn accent" data-b="start" aria-label="Start training">${X.I('play')}<span class="bl-l">Start training</span><span class="bl-s">Start</span></button></div>
    <div class="bstate" id="bstate">${stateLine()}</div></div>
   <div class="bsum"><div class="bsmap" id="bmap"></div><div class="bsr"><div class="astrip" id="astrip"></div><div class="bbtns"><div class="seg bmseg" id="bmseg" role="group" aria-label="Body map: week or day"><button type="button" data-b="mapview" data-v="week" class="on" aria-pressed="true">Week</button><button type="button" data-b="mapview" data-v="day" aria-pressed="false">Day</button></div><button class="btn accent anbtn" data-b="analysis">Full analysis</button></div></div><div class="bmleg" id="bmleg"></div><div class="bmflw" id="bmflw"></div></div>
   <div class="bstick">
@@ -1058,7 +1058,8 @@ document.addEventListener('click',e=>{if(X.S.scr!=='build')return;
   if(k==='tadd')return trayAdd(b.dataset.id);
   if(k==='tclose')return TRAY&&TRAY.close();
   if(k==='seldone'){B.sel.clear();return paintSel()}
-  if(k==='push'){B.version=(B.version||0)+1;B.dirty=false;paintStats();return X.toast(`Pushed to Library · v${B.version}`)}
+  if(k==='push'){if(!B.days.some(d=>d.tiles.length))return X.toast('Add exercises first');B.version=(B.version||0)+1;B.dirty=false;savePlan();paintStats();
+    if(X.saveBoardToLibrary)X.saveBoardToLibrary(exportPlan(),B.name||'Saved routine',B.level,B.version);return X.toast(`Saved to Library · v${B.version}`)}
   if(k==='start'){const i=MAPV.mode==='day'&&B.days[MAPV.day].tiles.length?MAPV.day:B.days.findIndex(d=>d.tiles.length);if(i<0)return X.toast('Add exercises first');const d=B.days[i];
     X.startWorkout(dayLabel(d),d.tiles.map(t=>({id:t.id,sets:t.sets})),{sub:`${B.name||'New routine'} · ${WDL[i]}`});return X.go('#workout')}
   if(k==='new')return newSheet();if(k==='nwclose')return NW&&NW.close();if(k==='nwback')return nwView(null);if(k==='nwtplv'||k==='nwprev')return nwView('tpl');if(k==='nwslotsv')return nwView('slots');if(k==='nwslots')return startFrom('slots',b.dataset.id);if(k==='nwlibv')return nwView('lib');
